@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mein Gästebuch</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+
+<body>
+    <main class="container">
+        <h1>📖 Gästebuch</h1>
+
+        <article>
+            <input id="name" type="text" placeholder="Dein Name">
+            <textarea id="message" placeholder="Deine Nachricht"></textarea>
+            <button onclick="addEntry()">Eintragen</button>
+        </article>
+
+        <div id="entries"></div>
+    </main>
+
+    <script>
+        showEntries();
+        
+        function addEntry() {
+            let name = document.getElementById('name');
+            let message = document.getElementById('message');
+
+            let guestBookItems = localStorage.getItem('guestBook');
+
+            if (guestBookItems) {
+                guestBookItems = JSON.parse(guestBookItems);
+            } else {
+                guestBookItems = [];
+            }
+
+            guestBookItems.push({ name: name.value, message: message.value });
+
+            localStorage.setItem('guestBook', JSON.stringify(guestBookItems));
+
+
+            let entries = document.getElementById('entries');
+            entries.innerHTML += `
+            <article>
+                <strong>${name.value}</strong>
+                <p>${message.value}</p>
+            </article>
+            `;
+        }
+
+        function showEntries() {
+            let guestBookItems = localStorage.getItem('guestBook');
+
+
+            let entries = document.getElementById('entries');
+            if (guestBookItems) {
+                guestBookItems = JSON.parse(guestBookItems);
+                entries.innerHTML = '';
+
+                for (let i = 0; i < guestBookItems.length; i++) {
+                    const element = guestBookItems[i];
+                    entries.innerHTML += `
+                    <article>
+                        <strong>${element.name}</strong>
+                        <p>${element.message}</p>
+                    </article>
+                    `;
+                }
+                
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
